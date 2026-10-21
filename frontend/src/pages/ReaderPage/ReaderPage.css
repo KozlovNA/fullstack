@@ -1,0 +1,21 @@
+.reader-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.reader-page__status {
+  max-width: 480px;
+  margin: 20vh auto 0;
+  padding: 0 24px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.reader-page__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}

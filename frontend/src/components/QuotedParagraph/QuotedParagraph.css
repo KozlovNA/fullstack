@@ -1,0 +1,23 @@
+.quote {
+  padding: 0 24px 14px;
+}
+
+.quote__text {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-family: var(--font-book);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 22px;
+}
+
+.quote__clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

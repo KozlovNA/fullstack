@@ -1,0 +1,28 @@
+.comments-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.comments-badge__bubble {
+  width: 11px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--color-muted);
+}
+
+.comments-badge--active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.comments-badge--active .comments-badge__bubble {
+  background: #FFFFFF;
+}

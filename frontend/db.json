@@ -1,0 +1,283 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Николай Козлов",
+      "avatarColor": "#3B3A5A"
+    },
+    {
+      "id": 2,
+      "name": "Анна Ким",
+      "avatarColor": "#7C6AE0"
+    },
+    {
+      "id": 3,
+      "name": "Дмитрий Волков",
+      "avatarColor": "#2F8F5B"
+    },
+    {
+      "id": 4,
+      "name": "Игорь С.",
+      "avatarColor": "#B8487A"
+    },
+    {
+      "id": 5,
+      "name": "Мария Л.",
+      "avatarColor": "#2D6CDF"
+    }
+  ],
+  "books": [
+    {
+      "id": 1,
+      "title": "Распределённые системы на практике",
+      "author": "М. Орлов"
+    }
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "bookId": 1,
+      "number": 3,
+      "title": "Консенсус: как договориться, когда любой может упасть",
+      "aiRecap": "В главах 1-2 автор показал, почему сеть ненадёжна, разобрал репликацию \"лидер - последователь\" и ввёл понятие кворума. Главный вывод: если узлы не договорились о порядке операций, реплики неизбежно расходятся."
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": 1,
+      "chapterId": 1,
+      "order": 1,
+      "type": "text",
+      "text": "Представьте пять серверов, которые хранят одну и ту же конфигурацию кластера. Любой из них может в любой момент перезагрузиться, а сообщения между ними теряются, дублируются и приходят не по порядку. Как добиться, чтобы все они согласились с одной последовательностью изменений?"
+    },
+    {
+      "id": 2,
+      "chapterId": 1,
+      "order": 2,
+      "type": "text",
+      "text": "Эту задачу называют задачей консенсуса. Долгое время стандартным ответом был Paxos, но алгоритм печально известен тем, что почти никто не понимает его с первого раза. Raft создавался с противоположной целью - быть понятным."
+    },
+    {
+      "id": 3,
+      "chapterId": 1,
+      "order": 3,
+      "type": "text",
+      "text": "Raft разбивает задачу на три части: выбор лидера, репликацию журнала и безопасность. В каждый момент времени узел находится в одном из трёх состояний - follower, candidate или leader. Время делится на термы (terms): каждый терм начинается с выборов, и в нём может быть не больше одного лидера."
+    },
+    {
+      "id": 4,
+      "chapterId": 1,
+      "order": 4,
+      "type": "code",
+      "text": "type State int\n\nconst (\n    Follower State = iota\n    Candidate\n    Leader\n)"
+    },
+    {
+      "id": 5,
+      "chapterId": 1,
+      "order": 5,
+      "type": "text",
+      "text": "Если follower не получает сообщений от лидера в течение election timeout, он увеличивает номер терма, становится кандидатом и рассылает запросы RequestVote. Таймаут выбирается случайно - обычно от 150 до 300 мс, - чтобы узлы не начинали выборы одновременно."
+    },
+    {
+      "id": 6,
+      "chapterId": 1,
+      "order": 6,
+      "type": "text",
+      "text": "Кандидат побеждает, если получает голоса большинства узлов. Именно большинство гарантирует, что в одном терме не окажется двух лидеров: любые два большинства пересекаются хотя бы в одном узле."
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "paragraphId": 3,
+      "userId": 2,
+      "parentId": null,
+      "text": "А зачем вообще нужны термы? Нельзя просто выбирать лидером узел с наибольшим ID?",
+      "isSpoiler": false,
+      "isQuestion": true,
+      "votes": 31,
+      "moderation": null,
+      "createdAt": "2026-10-19T18:30:00Z"
+    },
+    {
+      "id": 2,
+      "paragraphId": 3,
+      "userId": 3,
+      "parentId": 1,
+      "text": "ID узла не меняется, а терм - это логические часы. Увидел в сообщении терм больше своего - значит, твоя информация о лидере устарела, и ты сразу становишься follower.",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 49,
+      "moderation": null,
+      "createdAt": "2026-10-19T19:30:00Z"
+    },
+    {
+      "id": 3,
+      "paragraphId": 3,
+      "userId": 5,
+      "parentId": 1,
+      "text": "Плюс узел с наибольшим ID может быть как раз тем, который отвалился. Тогда кластер вообще остался бы без лидера.",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 12,
+      "moderation": null,
+      "createdAt": "2026-10-19T19:40:00Z"
+    },
+    {
+      "id": 4,
+      "paragraphId": 3,
+      "userId": 4,
+      "parentId": 1,
+      "text": "В Bully-алгоритме так и делают, но он плохо переносит разделение сети.",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 5,
+      "moderation": null,
+      "createdAt": "2026-10-19T19:55:00Z"
+    },
+    {
+      "id": 5,
+      "paragraphId": 3,
+      "userId": 1,
+      "parentId": 1,
+      "text": "То есть терм нужен, чтобы отличать старого лидера от нового?",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 2,
+      "moderation": null,
+      "createdAt": "2026-10-19T20:10:00Z"
+    },
+    {
+      "id": 6,
+      "paragraphId": 3,
+      "userId": 4,
+      "parentId": null,
+      "text": "В главе 5 окажется, что без снапшотов журнал растёт бесконечно, и автор разберёт InstallSnapshot.",
+      "isSpoiler": true,
+      "isQuestion": false,
+      "votes": 9,
+      "moderation": null,
+      "createdAt": "2026-10-19T15:30:00Z"
+    },
+    {
+      "id": 7,
+      "paragraphId": 3,
+      "userId": 4,
+      "parentId": null,
+      "text": "Кто вообще такое пишет, бред полный.",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 0,
+      "moderation": "оскорбительный тон",
+      "createdAt": "2026-10-19T14:00:00Z"
+    },
+    {
+      "id": 8,
+      "paragraphId": 3,
+      "userId": 5,
+      "parentId": null,
+      "text": "Очень помогла интерактивная визуализация на raft.github.io - там видно, как узлы переходят между состояниями и как истекает таймаут.",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 17,
+      "moderation": null,
+      "createdAt": "2026-10-18T16:00:00Z"
+    },
+    {
+      "id": 9,
+      "paragraphId": 3,
+      "userId": 1,
+      "parentId": null,
+      "text": "Было бы здорово прямо тут увидеть схему переходов между состояниями.",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 3,
+      "moderation": null,
+      "createdAt": "2026-10-19T12:00:00Z"
+    },
+    {
+      "id": 10,
+      "paragraphId": 1,
+      "userId": 2,
+      "parentId": null,
+      "text": "Отличное вступление, сразу понятно, какую проблему решаем.",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 6,
+      "moderation": null,
+      "createdAt": "2026-10-17T10:00:00Z"
+    },
+    {
+      "id": 11,
+      "paragraphId": 1,
+      "userId": 3,
+      "parentId": null,
+      "text": "Почему именно пять серверов, а не четыре?",
+      "isSpoiler": false,
+      "isQuestion": true,
+      "votes": 4,
+      "moderation": null,
+      "createdAt": "2026-10-17T11:30:00Z"
+    },
+    {
+      "id": 12,
+      "paragraphId": 2,
+      "userId": 5,
+      "parentId": null,
+      "text": "Оригинальная статья про Raft так и называется: \"In Search of an Understandable Consensus Algorithm\".",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 10,
+      "moderation": null,
+      "createdAt": "2026-10-18T09:00:00Z"
+    },
+    {
+      "id": 13,
+      "paragraphId": 4,
+      "userId": 3,
+      "parentId": null,
+      "text": "iota в Go просто нумерует константы с нуля: Follower = 0, Candidate = 1, Leader = 2.",
+      "isSpoiler": false,
+      "isQuestion": false,
+      "votes": 7,
+      "moderation": null,
+      "createdAt": "2026-10-19T08:00:00Z"
+    },
+    {
+      "id": 14,
+      "paragraphId": 5,
+      "userId": 2,
+      "parentId": null,
+      "text": "А что будет, если два кандидата всё-таки начнут выборы одновременно?",
+      "isSpoiler": false,
+      "isQuestion": true,
+      "votes": 8,
+      "moderation": null,
+      "createdAt": "2026-10-19T09:15:00Z"
+    },
+    {
+      "paragraphId": 3,
+      "userId": 1,
+      "votes": 1,
+      "moderation": null,
+      "createdAt": "2026-10-21T19:49:53.269Z",
+      "text": "в конце гослинг умирает",
+      "isSpoiler": true,
+      "isQuestion": false,
+      "parentId": null,
+      "id": 15
+    },
+    {
+      "paragraphId": 3,
+      "userId": 1,
+      "votes": 0,
+      "moderation": null,
+      "createdAt": "2026-10-21T19:50:25.865Z",
+      "text": "ты лошара тупой",
+      "isSpoiler": false,
+      "isQuestion": true,
+      "parentId": 1,
+      "id": 16
+    }
+  ]
+}

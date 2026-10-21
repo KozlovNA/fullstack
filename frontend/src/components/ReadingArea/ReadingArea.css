@@ -1,0 +1,19 @@
+.reading-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.reading-area__scroll {
+  height: 100%;
+  padding: 36px 0 140px;
+  overflow-y: auto;
+}
+
+.reading-area__column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 720px;
+  margin: 0 auto;
+}

@@ -1,0 +1,22 @@
+.chapter-title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px 2px;
+}
+
+.chapter-title__label {
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+}
+
+.chapter-title__heading {
+  margin: 0;
+  font-family: var(--font-book);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}

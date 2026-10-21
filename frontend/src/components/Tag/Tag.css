@@ -1,0 +1,21 @@
+.tag {
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tag--question {
+  background: #E5EDFC;
+  color: #2D6CDF;
+}
+
+.tag--best {
+  background: #E2F2E8;
+  color: #2F8F5B;
+}
+
+.tag--spoiler {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}

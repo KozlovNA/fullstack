@@ -1,0 +1,19 @@
+import CommentsBadge from '../CommentsBadge/CommentsBadge'
+import './Paragraph.css'
+
+function Paragraph({ text, type, commentsCount, isSelected, onSelect }) {
+  return (
+    <div className={`paragraph ${isSelected ? 'paragraph--selected' : ''}`} onClick={onSelect}>
+      {type === 'code' ? (
+        <pre className="paragraph__code">{text}</pre>
+      ) : (
+        <p className="paragraph__text">{text}</p>
+      )}
+      <div className="paragraph__gutter">
+        <CommentsBadge count={commentsCount} isSelected={isSelected} />
+      </div>
+    </div>
+  )
+}
+
+export default Paragraph

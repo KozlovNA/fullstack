@@ -1,0 +1,28 @@
+.moderated {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--color-bg);
+}
+
+.moderated__icon {
+  color: var(--color-ai);
+  font-size: 12px;
+}
+
+.moderated__text {
+  flex: 1;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.moderated__why {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-ai);
+  font-size: 12px;
+  font-weight: 600;
+}

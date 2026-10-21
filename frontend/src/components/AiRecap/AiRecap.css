@@ -1,0 +1,64 @@
+.ai-recap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--color-ai-soft);
+}
+
+.ai-recap__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-recap__icon {
+  color: var(--color-ai);
+  font-size: 16px;
+}
+
+.ai-recap__title {
+  flex: 1;
+  color: var(--color-ai);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ai-recap__tag {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: var(--color-ai);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ai-recap__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.ai-recap__actions {
+  display: flex;
+  gap: 16px;
+}
+
+.ai-recap__more,
+.ai-recap__hide {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 13px;
+}
+
+.ai-recap__more {
+  color: var(--color-ai);
+  font-weight: 600;
+}
+
+.ai-recap__hide {
+  color: var(--color-muted);
+  font-weight: 500;
+}

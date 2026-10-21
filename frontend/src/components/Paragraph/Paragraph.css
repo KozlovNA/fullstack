@@ -1,0 +1,44 @@
+.paragraph {
+  display: flex;
+  gap: 16px;
+  padding: 10px 12px 10px 16px;
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.paragraph:hover {
+  background: rgba(217, 98, 43, 0.06);
+}
+
+.paragraph--selected,
+.paragraph--selected:hover {
+  border-left-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.paragraph__text {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-book);
+  font-size: 19px;
+  line-height: 32px;
+}
+
+.paragraph__code {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--color-code-bg);
+  font-family: var(--font-code);
+  font-size: 14px;
+  line-height: 22px;
+  overflow-x: auto;
+}
+
+.paragraph__gutter {
+  flex-shrink: 0;
+  width: 52px;
+}

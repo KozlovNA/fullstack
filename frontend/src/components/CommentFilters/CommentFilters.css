@@ -1,0 +1,44 @@
+.comment-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.comment-filters__chips {
+  display: flex;
+  gap: 6px;
+}
+
+.comment-filters__spoilers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.comment-filters__switch {
+  display: flex;
+  justify-content: flex-start;
+  width: 30px;
+  height: 18px;
+  padding: 2px;
+  border: none;
+  border-radius: 9px;
+  background: var(--color-border);
+}
+
+.comment-filters__switch--on {
+  justify-content: flex-end;
+  background: var(--color-accent);
+}
+
+.comment-filters__knob {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}

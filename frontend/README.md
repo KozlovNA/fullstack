@@ -1,16 +1,54 @@
-# React + Vite
+# ReadForAll - фронтенд
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Главная страница приложения - читалка (макет "06 Читалка"): текст главы, обсуждение выбранного абзаца и комментарии к нему.
 
-Currently, two official plugins are available:
+Бэкенда пока нет, вместо него работает тестовый сервер [json-server](https://github.com/typicode/json-server), который хранит данные в файле `db.json`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Запуск
 
-## React Compiler
+Нужен Node.js 20 или новее.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+cd frontend
+npm install
+```
 
-## Expanding the ESLint configuration
+Дальше в **двух** терминалах (оба в папке `frontend`):
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run server   # тестовый сервер на http://localhost:3001
+```
+
+```bash
+npm run dev      # приложение на http://localhost:5173
+```
+
+Откройте http://localhost:5173 и нажмите на любой абзац, чтобы открыть его обсуждение.
+
+## Что можно делать на странице
+
+| Операция | Где |
+|---|---|
+| Create | форма внизу панели: новый комментарий (можно отметить "Спойлер" / "Вопрос"), кнопка "Ответить" у комментария |
+| Read | абзацы главы, счётчики комментариев, комментарии выбранного абзаца, фильтры "Популярные / Новые / Вопросы" |
+| Update | кнопка с треугольником - голос за комментарий (повторный клик снимает голос), "Изменить" у своих комментариев |
+| Delete | "Удалить" у своих комментариев (вместе с ответами на него) |
+
+Текущий пользователь - Николай Козлов (`id: 1`), "Изменить" и "Удалить" видны только у его комментариев.
+
+## Данные
+
+- `db.json` - данные, с которыми работает сервер. Все изменения со страницы записываются сюда.
+- `db.seed.json` - исходные данные. Вернуть их: `npm run db:reset`.
+- Адрес сервера задаётся в `.env` (`VITE_API_URL`).
+
+## Структура
+
+```
+src/
+  api/api.js        запросы к серверу (fetch)
+  hooks/useFetch.js хук загрузки данных: data, loading, error
+  utils/            склонение слов, "2 ч назад"
+  pages/ReaderPage/ страница читалки: загрузка данных и все операции CRUD
+  components/       компоненты страницы (шапка, абзацы, панель обсуждения, комментарии, форма)
+```

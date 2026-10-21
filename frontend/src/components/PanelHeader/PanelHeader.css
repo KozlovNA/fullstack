@@ -1,0 +1,34 @@
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 14px;
+}
+
+.panel-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.panel-header__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.panel-header__stats {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.panel-header__close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 18px;
+}
