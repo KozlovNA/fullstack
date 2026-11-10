@@ -1,9 +1,22 @@
 import CommentsBadge from '../CommentsBadge/CommentsBadge'
 import './Paragraph.css'
 
-function Paragraph({ text, type, commentsCount, isSelected, onSelect }) {
+function Paragraph({ id, text, type, commentsCount, isSelected, onSelect }) {
   return (
-    <div className={`paragraph ${isSelected ? 'paragraph--selected' : ''}`} onClick={onSelect}>
+    <div
+      id={`paragraph-${id}`}
+      tabIndex={0}
+      role="button"
+      aria-label="Обсудить абзац"
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          onSelect()
+        }
+      }}
+      className={`paragraph ${isSelected ? 'paragraph--selected' : ''}`}
+      onClick={onSelect}
+    >
       {type === 'code' ? (
         <pre className="paragraph__code">{text}</pre>
       ) : (

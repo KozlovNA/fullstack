@@ -22,23 +22,13 @@
 
 .comment-filters__switch {
   display: flex;
-  justify-content: flex-start;
-  width: 30px;
-  height: 18px;
-  padding: 2px;
-  border: none;
-  border-radius: 9px;
-  background: var(--color-border);
+  padding: 0;
+  border: 0;
+  background: none;
 }
-
-.comment-filters__switch--on {
-  justify-content: flex-end;
-  background: var(--color-accent);
-}
-
-.comment-filters__knob {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #FFFFFF;
+@media (max-width: 450px) {
+  .comment-filters {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 }

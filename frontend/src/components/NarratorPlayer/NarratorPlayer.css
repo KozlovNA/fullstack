@@ -18,7 +18,7 @@
   border: none;
   border-radius: 50%;
   background: var(--color-accent);
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 12px;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .player__label {
-  color: #F2A67E;
+  color: #f2a67e;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1px;
@@ -37,7 +37,7 @@
 }
 
 .player__title {
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 13px;
   font-weight: 500;
 }
@@ -63,10 +63,32 @@
 
 .player__speed {
   padding: 3px 7px;
-  border: 1px solid #5A534C;
+  border: 1px solid #5a534c;
   border-radius: 6px;
   background: transparent;
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 600;
+}
+
+.player {
+  max-width: calc(100% - 32px);
+  width: max-content;
+}
+.player__play {
+  padding: 0;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.player__info {
+  min-width: 0;
+}
+.player__title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player__speed {
+  flex-shrink: 0;
 }

@@ -8,6 +8,7 @@ import './CommentItem.css'
 function CommentItem({
   comment,
   replies,
+  thread,
   hideSpoilers,
   currentUserId,
   votedIds,
@@ -15,6 +16,8 @@ function CommentItem({
   onEdit,
   onDelete,
   onReply,
+  targetCommentId,
+  onJumpComment,
   isReply,
   isBest,
 }) {
@@ -29,11 +32,31 @@ function CommentItem({
   const isVoted = votedIds.includes(comment.id)
   const isHiddenSpoiler = comment.isSpoiler && hideSpoilers && !revealed
 
+  let repliedComment = thread.find((item) => item.id === comment.replyToId)
+  if (comment.replyToId == null && isReply) {
+    const matches = thread.filter(
+      (item) =>
+        item.id !== comment.id &&
+        comment.text.startsWith(`${item.user.name}, `),
+    )
+    if (matches.length === 1) repliedComment = matches[0]
+  }
+  const replyName = comment.replyToName || repliedComment?.user.name
+  const replyPrefix = replyName ? `${replyName}, ` : ''
+  const text =
+    replyPrefix && comment.text.startsWith(replyPrefix)
+      ? comment.text.slice(replyPrefix.length)
+      : comment.text
+
   const sortedReplies = [...replies].sort((a, b) => b.votes - a.votes)
-  const bestId = comment.isQuestion && sortedReplies.length > 0 ? sortedReplies[0].id : null
-  const visibleReplies = showAllReplies
-    ? sortedReplies
-    : sortedReplies.filter((r, index) => index === 0 || r.userId === currentUserId)
+  const bestId =
+    comment.isQuestion && sortedReplies.length > 0 ? sortedReplies[0].id : null
+  const visibleReplies =
+    showAllReplies || replies.some((item) => item.id === targetCommentId)
+      ? sortedReplies
+      : sortedReplies.filter(
+          (r, index) => index === 0 || r.userId === currentUserId,
+        )
   const hiddenCount = sortedReplies.length - visibleReplies.length
 
   async function runAction(action) {
@@ -41,15 +64,15 @@ function CommentItem({
     setIsBusy(true)
     try {
       await action()
-    } catch (err) {
-      setError(err.message)
+    } catch {
+      setError('Не удалось изменить комментарий. Попробуйте еще раз.')
     } finally {
       setIsBusy(false)
     }
   }
 
   function startEditing() {
-    setDraft(comment.text)
+    setDraft(text)
     setIsEditing(true)
   }
 
@@ -59,7 +82,7 @@ function CommentItem({
       return
     }
     runAction(async () => {
-      await onEdit(comment.id, text)
+      await onEdit(comment.id, replyPrefix + text)
       setIsEditing(false)
     })
   }
@@ -72,10 +95,18 @@ function CommentItem({
 
   return (
     <div className="comment">
-      <Avatar name={comment.user.name} color={comment.user.avatarColor} size={isReply ? 28 : 32} />
+      <Avatar
+        name={comment.user.name}
+        color={comment.user.avatarColor}
+        size={isReply ? 28 : 32}
+      />
 
       <div className="comment__body">
-        <div className="comment__meta">
+        <div
+          className="comment__meta"
+          id={`comment-${comment.id}`}
+          tabIndex={-1}
+        >
           <span className="comment__author">{comment.user.name}</span>
           <span className="comment__time">{timeAgo(comment.createdAt)}</span>
           {comment.isQuestion && <Tag variant="question" />}
@@ -100,17 +131,46 @@ function CommentItem({
               >
                 Сохранить
               </button>
-              <button className="comment__action" type="button" onClick={() => setIsEditing(false)}>
+              <button
+                className="comment__action"
+                type="button"
+                onClick={() => setIsEditing(false)}
+              >
                 Отмена
               </button>
             </div>
           </div>
         ) : isHiddenSpoiler ? (
-          <button className="comment__spoiler" type="button" onClick={() => setRevealed(true)}>
-            Спойлер &mdash; нажмите, чтобы показать
+          <button
+            className="comment__spoiler"
+            type="button"
+            onClick={() => setRevealed(true)}
+          >
+            Спойлер - нажмите, чтобы показать
           </button>
         ) : (
-          <p className="comment__text">{comment.text}</p>
+          <p className="comment__text">
+            {replyName && (
+              <>
+                {repliedComment ? (
+                  <a
+                    className="comment__recipient"
+                    href={`#comment-${repliedComment.id}`}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      onJumpComment(repliedComment.id)
+                    }}
+                  >
+                    {replyName}
+                  </a>
+                ) : (
+                  replyName
+                )}
+                ,{' '}
+              </>
+            )}
+            {text}
+          </p>
         )}
 
         {!isEditing && (
@@ -121,15 +181,26 @@ function CommentItem({
               onClick={() => runAction(() => onVote(comment.id))}
               disabled={isBusy}
             >
-              <span className="comment__vote-icon">&#9650;</span>
+              <img
+                src={`/images/${isVoted ? '43941' : '85897'}.svg`}
+                alt="Голосовать"
+              />
               {comment.votes}
             </button>
-            <button className="comment__action" type="button" onClick={() => onReply(comment)}>
+            <button
+              className="comment__action"
+              type="button"
+              onClick={() => onReply(comment)}
+            >
               Ответить
             </button>
             {isOwn && (
               <>
-                <button className="comment__action" type="button" onClick={startEditing}>
+                <button
+                  className="comment__action"
+                  type="button"
+                  onClick={startEditing}
+                >
                   Изменить
                 </button>
                 <button
@@ -154,6 +225,7 @@ function CommentItem({
                 key={r.id}
                 comment={r}
                 replies={[]}
+                thread={thread}
                 hideSpoilers={hideSpoilers}
                 currentUserId={currentUserId}
                 votedIds={votedIds}
@@ -161,6 +233,8 @@ function CommentItem({
                 onEdit={onEdit}
                 onDelete={onDelete}
                 onReply={onReply}
+                targetCommentId={targetCommentId}
+                onJumpComment={onJumpComment}
                 isReply
                 isBest={r.id === bestId}
               />
@@ -171,7 +245,8 @@ function CommentItem({
                 type="button"
                 onClick={() => setShowAllReplies(true)}
               >
-                Показать ещё {plural(hiddenCount, ['ответ', 'ответа', 'ответов'])}
+                Показать ещё{' '}
+                {plural(hiddenCount, ['ответ', 'ответа', 'ответов'])}
               </button>
             )}
           </div>

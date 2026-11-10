@@ -14,7 +14,7 @@ function PanelHeader({ commentsCount, questionsCount, spoilersCount, onClose }) 
           {plural(spoilersCount, ['спойлер', 'спойлера', 'спойлеров'])}
         </div>
       </div>
-      <button className="panel-header__close" type="button" onClick={onClose}>&times;</button>
+      <button aria-label="Закрыть обсуждение" className="panel-header__close" type="button" onClick={onClose}>&times;</button>
     </div>
   )
 }

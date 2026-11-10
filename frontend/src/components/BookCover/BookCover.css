@@ -1,0 +1,160 @@
+.book-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: white;
+  border-radius: 5px;
+  box-shadow: 0 6px 16px #1f140a2e;
+}
+.book-cover__art {
+  position: absolute;
+  left: 40%;
+  top: 58%;
+  pointer-events: none;
+}
+.book-cover__top,
+.book-cover > small {
+  position: relative;
+}
+.book-cover__line {
+  display: block;
+  width: 18%;
+  height: 3px;
+  margin-bottom: 16px;
+  background: #ffffffb3;
+}
+.book-cover strong {
+  display: block;
+  font-family: var(--font-book);
+}
+.book-cover--card {
+  width: 190px;
+  height: 270px;
+  padding: 19px;
+}
+.book-cover--card strong {
+  font-size: 15px;
+  line-height: 19px;
+}
+.book-cover--card small {
+  font-size: 10px;
+}
+.book-cover--catalog {
+  width: 100%;
+  height: 265px;
+  padding: 20px;
+}
+.book-cover--catalog strong {
+  font-size: 16px;
+  line-height: 21px;
+}
+.book-cover--catalog small {
+  font-size: 11px;
+}
+.book-cover--large {
+  width: 300px;
+  height: 430px;
+  padding: 30px;
+}
+.book-cover--large strong {
+  font-size: 24px;
+  line-height: 31px;
+}
+.book-cover--large small {
+  font-size: 17px;
+}
+.book-cover--large .book-cover__line {
+  margin-bottom: 15px;
+  height: 5px;
+}
+.book-cover--current {
+  width: 160px;
+  height: 228px;
+  padding: 16px;
+}
+.book-cover--current strong {
+  font-size: 13px;
+  line-height: 17px;
+}
+.book-cover--current small {
+  font-size: 9px;
+}
+.book-cover--side {
+  width: 76px;
+  height: 108px;
+  padding: 8px;
+}
+.book-cover--small {
+  width: 64px;
+  height: 92px;
+  padding: 6px;
+}
+.book-cover--tiny {
+  width: 30px;
+  height: 42px;
+  padding: 4px;
+  border-radius: 2px;
+}
+.book-cover--related {
+  width: 48px;
+  height: 68px;
+  padding: 5px;
+  border-radius: 3px;
+}
+.book-cover--side strong,
+.book-cover--side small,
+.book-cover--small strong,
+.book-cover--small small,
+.book-cover--tiny strong,
+.book-cover--tiny small,
+.book-cover--related strong,
+.book-cover--related small {
+  display: none;
+}
+.book-cover--tiny .book-cover__line {
+  height: 2px;
+}
+@media (max-width: 800px) {
+  .book-cover--card {
+    width: 100%;
+    height: 240px;
+    padding: 16px;
+  }
+  .book-cover--catalog {
+    height: 230px;
+    padding: 14px;
+  }
+  .book-cover--catalog strong {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+.book-cover > small {
+  color: #ffffffbf;
+}
+
+.book-cover--large {
+  border-radius: 9px;
+}
+.book-cover--large .book-cover__line {
+  width: 42px;
+}
+.book-cover--card .book-cover__line {
+  width: 27px;
+}
+.book-cover--current .book-cover__line {
+  width: 22px;
+  height: 2px;
+  margin-bottom: 8px;
+}
+.book-cover--side .book-cover__line {
+  width: 11px;
+  height: 2px;
+}
+.book-cover--tiny .book-cover__line {
+  width: 6px;
+}

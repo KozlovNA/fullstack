@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { request } from '../api/api'
+import { request, waitForReadingProgress } from '../api/api'
 
 function useFetch(path) {
   const [data, setData] = useState(null)
@@ -7,22 +7,23 @@ function useFetch(path) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    let ignore = false
-
-    request(path)
-      .then((result) => {
-        if (!ignore) setData(result)
-      })
-      .catch((err) => {
-        if (!ignore) setError(err)
-      })
-      .finally(() => {
-        if (!ignore) setLoading(false)
-      })
-
-    return () => {
-      ignore = true
+    const controller = new AbortController()
+    async function load() {
+      setLoading(true)
+      setError(null)
+      try {
+        // Сначала сохраняем абзац, потом загружаем место для продолжения.
+        if (path.startsWith('/library')) await waitForReadingProgress()
+        const result = await request(path, { signal: controller.signal })
+        if (!controller.signal.aborted) setData(result)
+      } catch (err) {
+        if (err.name !== 'AbortError') setError(err)
+      } finally {
+        if (!controller.signal.aborted) setLoading(false)
+      }
     }
+    load()
+    return () => controller.abort()
   }, [path])
 
   return { data, loading, error, setData }

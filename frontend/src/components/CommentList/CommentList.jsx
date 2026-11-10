@@ -13,10 +13,14 @@ function CommentList({
   onEdit,
   onDelete,
   onReply,
+  targetCommentId,
+  onJumpComment,
 }) {
   return (
     <div className="comment-list">
-      {comments.length === 0 && <p className="comment-list__empty">{emptyText}</p>}
+      {comments.length === 0 && (
+        <p className="comment-list__empty">{emptyText}</p>
+      )}
       {comments.map((c) =>
         c.moderation !== null ? (
           <ModeratedComment key={c.id} reason={c.moderation} />
@@ -25,6 +29,7 @@ function CommentList({
             key={c.id}
             comment={c}
             replies={repliesByParent[c.id] || []}
+            thread={[c, ...(repliesByParent[c.id] || [])]}
             hideSpoilers={hideSpoilers}
             currentUserId={currentUserId}
             votedIds={votedIds}
@@ -32,8 +37,10 @@ function CommentList({
             onEdit={onEdit}
             onDelete={onDelete}
             onReply={onReply}
+            targetCommentId={targetCommentId}
+            onJumpComment={onJumpComment}
           />
-        )
+        ),
       )}
     </div>
   )

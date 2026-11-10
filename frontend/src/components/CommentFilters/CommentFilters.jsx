@@ -7,7 +7,12 @@ const FILTERS = [
   { value: 'questions', label: 'Вопросы' },
 ]
 
-function CommentFilters({ filter, onFilterChange, hideSpoilers, onHideSpoilersChange }) {
+function CommentFilters({
+  filter,
+  onFilterChange,
+  hideSpoilers,
+  onHideSpoilersChange,
+}) {
   return (
     <div className="comment-filters">
       <div className="comment-filters__chips">
@@ -29,7 +34,7 @@ function CommentFilters({ filter, onFilterChange, hideSpoilers, onHideSpoilersCh
           aria-checked={hideSpoilers}
           onClick={() => onHideSpoilersChange(!hideSpoilers)}
         >
-          <span className="comment-filters__knob" />
+          <img src={`/images/${hideSpoilers ? 'b4c23' : '94f51'}.svg`} alt="" />
         </button>
       </div>
     </div>

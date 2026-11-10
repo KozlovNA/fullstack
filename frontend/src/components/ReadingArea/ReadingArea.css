@@ -17,3 +17,7 @@
   width: 720px;
   margin: 0 auto;
 }
+
+.reading-area__column {
+  max-width: calc(100% - 32px);
+}

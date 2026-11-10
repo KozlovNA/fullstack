@@ -1,4 +1,5 @@
 .paragraph {
+  scroll-margin-top: 16px;
   display: flex;
   gap: 16px;
   padding: 10px 12px 10px 16px;

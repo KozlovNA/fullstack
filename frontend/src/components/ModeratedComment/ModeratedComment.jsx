@@ -1,11 +1,22 @@
+import { useState } from 'react'
 import './ModeratedComment.css'
 
 function ModeratedComment({ reason }) {
+  const [showReason, setShowReason] = useState(false)
   return (
     <div className="moderated">
-      <span className="moderated__icon">&#10022;</span>
-      <span className="moderated__text">Комментарий скрыт AI-модерацией: {reason}</span>
-      <button className="moderated__why" type="button">Почему?</button>
+      <img src="/images/a0fdd.svg" alt="" />
+      <span className="moderated__text">
+        Комментарий скрыт AI-модерацией: {reason}
+      </span>
+      <button
+        className="moderated__why"
+        type="button"
+        onClick={() => setShowReason(!showReason)}
+      >
+        Почему?
+      </button>
+      {showReason && <p>Сообщение отмечено модерацией: {reason}.</p>}
     </div>
   )
 }

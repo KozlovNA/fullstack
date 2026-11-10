@@ -33,6 +33,19 @@
   line-height: 21px;
 }
 
+.comment__recipient {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.comment__meta:focus {
+  border-radius: 4px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  background: var(--color-accent-soft);
+}
+
 .comment__spoiler {
   width: 100%;
   padding: 12px 14px;

@@ -30,8 +30,8 @@ function Composer({ onSubmit, replyTo, onCancelReply }) {
       setText('')
       setIsSpoiler(false)
       setIsQuestion(false)
-    } catch (err) {
-      setError(err.message)
+    } catch {
+      setError('Попробуйте еще раз.')
     } finally {
       setIsSending(false)
     }
@@ -48,7 +48,11 @@ function Composer({ onSubmit, replyTo, onCancelReply }) {
       {replyTo && (
         <div className="composer__reply">
           Ответ для <b>{replyTo.user.name}</b>
-          <button className="composer__reply-cancel" type="button" onClick={onCancelReply}>
+          <button
+            className="composer__reply-cancel"
+            type="button"
+            onClick={onCancelReply}
+          >
             &times;
           </button>
         </div>
@@ -82,14 +86,20 @@ function Composer({ onSubmit, replyTo, onCancelReply }) {
               Вопрос
             </label>
           </div>
-          <button className="composer__submit" type="submit" disabled={!canSend}>
+          <button
+            className="composer__submit"
+            type="submit"
+            disabled={!canSend}
+          >
             {isSending ? 'Отправка...' : 'Отправить'}
           </button>
         </div>
       </form>
-      {error && <p className="composer__error">Не удалось отправить: {error}</p>}
+      {error && (
+        <p className="composer__error">Не удалось отправить: {error}</p>
+      )}
       <p className="composer__note">
-        <span className="composer__note-icon">&#10022;</span>
+        <img src="/images/7b140.svg" alt="" />
         Комментарии проверяет AI-модерация: токсичность и спойлеры
       </p>
     </div>

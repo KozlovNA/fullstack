@@ -26,3 +26,13 @@
   font-size: 12px;
   font-weight: 600;
 }
+
+.moderated {
+  flex-wrap: wrap;
+}
+.moderated > p {
+  width: 100%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+}

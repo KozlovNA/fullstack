@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import PanelHeader from '../PanelHeader/PanelHeader'
 import QuotedParagraph from '../QuotedParagraph/QuotedParagraph'
 import CommentFilters from '../CommentFilters/CommentFilters'
@@ -19,6 +19,7 @@ function DiscussionPanel({
   comments,
   currentUserId,
   votedIds,
+  defaultHideSpoilers,
   onClose,
   onCreate,
   onVote,
@@ -26,14 +27,23 @@ function DiscussionPanel({
   onDelete,
 }) {
   const [filter, setFilter] = useState('popular')
-  const [hideSpoilers, setHideSpoilers] = useState(true)
+  const [hideSpoilers, setHideSpoilers] = useState(defaultHideSpoilers)
   const [replyTo, setReplyTo] = useState(null)
+  const [jumpTarget, setJumpTarget] = useState(null)
+
+  useEffect(() => {
+    if (!jumpTarget) return
+    const element = document.getElementById(`comment-${jumpTarget.id}`)
+    element?.focus({ preventScroll: true })
+    element?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [jumpTarget])
 
   const questionsCount = comments.filter((c) => c.isQuestion).length
   const spoilersCount = comments.filter((c) => c.isSpoiler).length
 
   const topLevel = comments.filter((c) => c.parentId === null)
-  const filtered = filter === 'questions' ? topLevel.filter((c) => c.isQuestion) : topLevel
+  const filtered =
+    filter === 'questions' ? topLevel.filter((c) => c.isQuestion) : topLevel
   const sorted = [...filtered].sort(filter === 'new' ? byNewest : byVotes)
 
   const repliesByParent = {}
@@ -49,7 +59,13 @@ function DiscussionPanel({
 
   async function handleSubmit(data) {
     const parentId = replyTo ? (replyTo.parentId ?? replyTo.id) : null
-    await onCreate({ ...data, parentId })
+    await onCreate({
+      ...data,
+      text: replyTo ? `${replyTo.user.name}, ${data.text}` : data.text,
+      parentId,
+      replyToId: replyTo?.id ?? null,
+      replyToName: replyTo?.user.name ?? null,
+    })
     setReplyTo(null)
     if (parentId === null) {
       setFilter('new')
@@ -86,6 +102,8 @@ function DiscussionPanel({
         onEdit={onEdit}
         onDelete={onDelete}
         onReply={setReplyTo}
+        targetCommentId={jumpTarget?.id}
+        onJumpComment={(id) => setJumpTarget({ id })}
       />
       <Composer
         onSubmit={handleSubmit}
