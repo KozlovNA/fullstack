@@ -80,7 +80,7 @@ function DiscussionPanel({
         spoilersCount={spoilersCount}
         onClose={onClose}
       />
-      <QuotedParagraph text={paragraph.text} />
+      <QuotedParagraph text={paragraph.text} type={paragraph.type} />
       <CommentFilters
         filter={filter}
         onFilterChange={setFilter}

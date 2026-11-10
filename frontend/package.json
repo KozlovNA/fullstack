@@ -8,10 +8,11 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "server": "json-server --watch db.json --host 127.0.0.1 --port 3001 --static node_modules/json-server/public",
+    "server": "json-server db.json --host 127.0.0.1 --port 3001 --static node_modules/json-server/public",
     "db:reset": "node -e \"require('fs').copyFileSync('db.seed.json', 'db.json')\""
   },
   "dependencies": {
+    "katex": "^0.19.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^6.30.1"

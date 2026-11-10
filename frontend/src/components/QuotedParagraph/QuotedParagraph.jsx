@@ -1,10 +1,11 @@
+import MathText from '../MathText/MathText'
 import './QuotedParagraph.css'
 
-function QuotedParagraph({ text }) {
+function QuotedParagraph({ text, type }) {
   return (
     <div className="quote">
       <blockquote className="quote__text">
-        <span className="quote__clamp">&laquo;{text}&raquo;</span>
+        <MathText text={text} type={type} preview />
       </blockquote>
     </div>
   )

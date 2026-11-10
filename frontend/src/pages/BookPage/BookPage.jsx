@@ -4,6 +4,7 @@ import useFetch from '../../hooks/useFetch'
 import { saveRecord, removeRecord } from '../../api/api'
 import PageStatus from '../../components/PageStatus/PageStatus'
 import BookCover from '../../components/BookCover/BookCover'
+import MathText from '../../components/MathText/MathText'
 import './BookPage.css'
 
 function BookPage() {
@@ -88,7 +89,7 @@ function BookPage() {
           <BookCover book={book} size="large" />
           <div className="book-download">
             <a href={book.fileUrl} download>
-              Скачать текст книги
+              Скачать книгу
             </a>
           </div>
         </div>
@@ -238,7 +239,11 @@ function BookPage() {
                     }
                   </small>
                   <blockquote>
-                    {comment.paragraph.text.slice(0, 130)}...
+                    <MathText
+                      text={comment.paragraph.text}
+                      type={comment.paragraph.type}
+                      preview
+                    />
                   </blockquote>
                   <small className="muted">
                     {

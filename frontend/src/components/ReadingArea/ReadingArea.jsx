@@ -30,16 +30,32 @@ function ReadingArea({
   useEffect(() => {
     const container = scrollRef.current
     const paragraph = document.getElementById(`paragraph-${initialParagraphId}`)
-    if (paragraph) {
-      container.scrollTop +=
-        paragraph.getBoundingClientRect().top -
-        container.getBoundingClientRect().top -
-        16
+    let active = true
+    let frame
+    restoring.current = true
+
+    function restoreScroll() {
+      if (paragraph) {
+        container.scrollTop +=
+          paragraph.getBoundingClientRect().top -
+          container.getBoundingClientRect().top -
+          16
+      }
     }
-    const frame = requestAnimationFrame(() => {
-      restoring.current = false
+
+    restoreScroll()
+    // Шрифты формул могут изменить высоту абзацев после первой отрисовки.
+    document.fonts.ready.then(() => {
+      if (!active) return
+      restoreScroll()
+      frame = requestAnimationFrame(() => {
+        restoring.current = false
+      })
     })
-    return () => cancelAnimationFrame(frame)
+    return () => {
+      active = false
+      cancelAnimationFrame(frame)
+    }
   }, [initialParagraphId])
 
   function handleScroll(event) {

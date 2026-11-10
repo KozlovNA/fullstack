@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import BookCover from '../BookCover/BookCover'
 import Avatar from '../Avatar/Avatar'
+import MathText from '../MathText/MathText'
 
 function DiscussionCard({ comment }) {
   return (
@@ -16,8 +17,11 @@ function DiscussionCard({ comment }) {
         </div>
       </div>
       <blockquote>
-        {comment.paragraph.text.slice(0, 150)}
-        {comment.paragraph.text.length > 150 ? '...' : ''}
+        <MathText
+          text={comment.paragraph.text}
+          type={comment.paragraph.type}
+          preview
+        />
       </blockquote>
       <div className="discussion-card__comment">
         <Avatar

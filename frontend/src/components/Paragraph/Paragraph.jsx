@@ -1,4 +1,5 @@
 import CommentsBadge from '../CommentsBadge/CommentsBadge'
+import MathText from '../MathText/MathText'
 import './Paragraph.css'
 
 function Paragraph({ id, text, type, commentsCount, isSelected, onSelect }) {
@@ -20,7 +21,9 @@ function Paragraph({ id, text, type, commentsCount, isSelected, onSelect }) {
       {type === 'code' ? (
         <pre className="paragraph__code">{text}</pre>
       ) : (
-        <p className="paragraph__text">{text}</p>
+        <p className="paragraph__text">
+          <MathText text={text} type={type} />
+        </p>
       )}
       <div className="paragraph__gutter">
         <CommentsBadge count={commentsCount} isSelected={isSelected} />

@@ -7,6 +7,7 @@ import Avatar from '../../components/Avatar/Avatar'
 import BookCover from '../../components/BookCover/BookCover'
 import PageStatus from '../../components/PageStatus/PageStatus'
 import Switch from '../../components/Switch/Switch'
+import MathText from '../../components/MathText/MathText'
 import './ProfilePage.css'
 
 function ProfilePage() {
@@ -104,7 +105,13 @@ function ProfilePage() {
           to={`/read/${comment.paragraph.chapterId}?paragraph=${comment.paragraphId}`}
         >
           <small className="accent">{comment.book.title}</small>
-          <blockquote>{comment.paragraph.text.slice(0, 90)}...</blockquote>
+          <blockquote>
+            <MathText
+              text={comment.paragraph.text}
+              type={comment.paragraph.type}
+              preview
+            />
+          </blockquote>
           <p>{comment.text}</p>
           <small className="profile-comment__meta muted">
             <img src="/images/43941.svg" alt="" />
@@ -304,7 +311,13 @@ function ProfilePage() {
                       <small className="muted">
                         Глава {bookmark.chapter.number}
                       </small>
-                      <p>{bookmark.paragraph.text.slice(0, 160)}...</p>
+                      <p>
+                        <MathText
+                          text={bookmark.paragraph.text}
+                          type={bookmark.paragraph.type}
+                          preview
+                        />
+                      </p>
                     </Link>
                     <button
                       className="text-button"
