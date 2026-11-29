@@ -23,4 +23,4 @@
 
 Как запустить фронтенд - в [frontend/README.md](frontend/README.md).
 
-Модели данных и запуск Django - в [backend/README.md](backend/README.md).
+Модели данных, запуск Django и примеры запросов к API - в [backend/README.md](backend/README.md).
