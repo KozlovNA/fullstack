@@ -22,7 +22,7 @@ function CommentList({
         <p className="comment-list__empty">{emptyText}</p>
       )}
       {comments.map((c) =>
-        c.moderation !== null ? (
+        c.moderation?.trim() ? (
           <ModeratedComment key={c.id} reason={c.moderation} />
         ) : (
           <CommentItem

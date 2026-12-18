@@ -40,12 +40,20 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'corsheaders',
     'rest_framework',
     'django_filters',
     'reader',
 ]
 
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:5174',
+    'http://127.0.0.1:5174',
+]
+CORS_URLS_REGEX = r'^/api/.*$'
+
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',

@@ -1,6 +1,8 @@
 import { fromApi, toApi } from './records'
 
-const API_URL = import.meta.env.VITE_API_URL
+// На другом устройстве 127.0.0.1 указывает на само устройство.
+const localDev = import.meta.env.DEV && ['localhost', '127.0.0.1'].includes(window.location.hostname)
+const API_URL = localDev ? import.meta.env.VITE_API_URL : '/api'
 export const CURRENT_USER_ID = 1
 
 export async function request(path, options) {
