@@ -11,11 +11,11 @@ function BookPage() {
   const { bookId } = useParams()
   const { user } = useOutletContext()
   const bookRequest = useFetch(`/books/${bookId}`)
-  const chaptersRequest = useFetch(`/chapters?bookId=${bookId}&_sort=number`)
+  const chaptersRequest = useFetch(`/chapters?book=${bookId}&ordering=number`)
   const commentsRequest = useFetch(
-    `/comments?bookId=${bookId}&_expand=user&_expand=paragraph&_sort=votes&_order=desc`,
+    `/comments?paragraph__chapter__book=${bookId}&ordering=-votes`,
   )
-  const libraryRequest = useFetch(`/library?userId=${user.id}&bookId=${bookId}`)
+  const libraryRequest = useFetch(`/library?user=${user.id}&book=${bookId}`)
   const relatedRequest = useFetch('/books')
   const [expanded, setExpanded] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -59,10 +59,8 @@ function BookPage() {
         const created = await saveRecord('/library', 'POST', {
           userId: user.id,
           bookId: book.id,
-          chapterId: currentChapter.id,
           percent: 0,
           status: 'reading',
-          updatedAt: new Date().toISOString(),
         })
         libraryRequest.setData([created])
       }

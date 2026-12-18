@@ -9,14 +9,14 @@ import './HomePage.css'
 
 function HomePage() {
   const { user } = useOutletContext()
-  const booksRequest = useFetch('/books?_embed=comments')
+  const booksRequest = useFetch('/books')
   const libraryRequest = useFetch(
-    `/library?userId=${user.id}&_expand=book&_expand=chapter&_sort=updatedAt&_order=desc`,
+    `/library?user=${user.id}&ordering=-updated_at`,
   )
   const commentsRequest = useFetch(
-    '/comments?_expand=user&_expand=book&_expand=paragraph&_sort=votes&_order=desc',
+    '/comments?ordering=-votes',
   )
-  const historyRequest = useFetch(`/history?userId=${user.id}&_sort=date`)
+  const historyRequest = useFetch(`/history?user=${user.id}&ordering=date`)
   const requests = [
     booksRequest,
     libraryRequest,
@@ -27,7 +27,7 @@ function HomePage() {
     return <PageStatus error={requests.some((item) => item.error)} />
 
   const reading = libraryRequest.data.filter(
-    (item) => item.status === 'reading',
+    (item) => item.status === 'reading' && item.chapter,
   )
   const current = reading[0]
   const discussion = commentsRequest.data

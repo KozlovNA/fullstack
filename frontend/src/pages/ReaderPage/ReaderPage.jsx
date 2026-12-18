@@ -20,15 +20,15 @@ import './ReaderPage.css'
 
 function ReaderPage() {
   const { chapterId } = useParams()
-  const chapterRequest = useFetch(`/chapters/${chapterId}?_expand=book`)
+  const chapterRequest = useFetch(`/chapters/${chapterId}`)
   const paragraphsRequest = useFetch(
-    `/paragraphs?chapterId=${chapterId}&_sort=order`,
+    `/paragraphs?chapter=${chapterId}&ordering=order`,
   )
-  const commentsRequest = useFetch('/comments?_expand=user')
+  const commentsRequest = useFetch('/comments')
   const userRequest = useFetch(`/users/${CURRENT_USER_ID}`)
-  const libraryRequest = useFetch(`/library?userId=${CURRENT_USER_ID}`)
-  const bookmarksRequest = useFetch(`/bookmarks?userId=${CURRENT_USER_ID}`)
-  const chaptersRequest = useFetch('/chapters?_sort=number')
+  const libraryRequest = useFetch(`/library?user=${CURRENT_USER_ID}`)
+  const bookmarksRequest = useFetch(`/bookmarks?user=${CURRENT_USER_ID}`)
+  const chaptersRequest = useFetch('/chapters?ordering=number')
   const requests = [
     chapterRequest,
     paragraphsRequest,
@@ -139,7 +139,7 @@ function ReaderContent({
       try {
         const date = new Date().toLocaleDateString('en-CA')
         const days = await request(
-          `/history?userId=${currentUser.id}&date=${date}`,
+          `/history?user=${currentUser.id}&date=${date}`,
         )
         if (days.length)
           await saveRecord(`/history/${days[0].id}`, 'PATCH', {
@@ -223,10 +223,7 @@ function ReaderContent({
       } else {
         const created = await saveRecord('/bookmarks', 'POST', {
           userId: currentUser.id,
-          bookId: chapter.bookId,
-          chapterId: chapter.id,
           paragraphId: bookmarkParagraphId,
-          createdAt: new Date().toISOString(),
         })
         bookmarksRequest.setData((items) => [...items, created])
       }
@@ -239,12 +236,9 @@ function ReaderContent({
 
   async function handleCreate(data) {
     const created = await createComment({
-      bookId: chapter.bookId,
       paragraphId: selectedId,
       userId: currentUser.id,
       votes: 0,
-      moderation: null,
-      createdAt: new Date().toISOString(),
       ...data,
     })
     setComments((items) => [...items, { ...created, user: currentUser }])
@@ -276,7 +270,7 @@ function ReaderContent({
       id,
       ...comments.filter((item) => item.parentId === id).map((item) => item.id),
     ]
-    await Promise.all(ids.map((commentId) => deleteComment(commentId)))
+    await deleteComment(id)
     setComments((items) => items.filter((item) => !ids.includes(item.id)))
     setVotedIds((items) => items.filter((item) => !ids.includes(item)))
   }

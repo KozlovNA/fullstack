@@ -7,7 +7,7 @@ import PageStatus from '../../components/PageStatus/PageStatus'
 import './CatalogPage.css'
 
 function CatalogPage() {
-  const { data: books, loading, error } = useFetch('/books?_embed=comments')
+  const { data: books, loading, error } = useFetch('/books')
   const [searchParams] = useSearchParams()
   const query = searchParams.get('q') || ''
   const [topic, setTopic] = useState('Все книги')
@@ -25,7 +25,7 @@ function CatalogPage() {
       (book) =>
         (topic === 'Все книги' || book.topic === topic) &&
         (audio === 'all' || book.audioType === audio) &&
-        (!discussed || book.comments.length > 0) &&
+        (!discussed || book.commentCount > 0) &&
         (level === 'all' || book.level === level) &&
         (language === 'all' || book.language === language) &&
         `${book.title} ${book.author} ${book.topic}`

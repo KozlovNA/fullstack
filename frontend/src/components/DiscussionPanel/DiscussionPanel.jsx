@@ -61,10 +61,8 @@ function DiscussionPanel({
     const parentId = replyTo ? (replyTo.parentId ?? replyTo.id) : null
     await onCreate({
       ...data,
-      text: replyTo ? `${replyTo.user.name}, ${data.text}` : data.text,
       parentId,
       replyToId: replyTo?.id ?? null,
-      replyToName: replyTo?.user.name ?? null,
     })
     setReplyTo(null)
     if (parentId === null) {

@@ -4,7 +4,7 @@ import DiscussionCard from '../../components/DiscussionCard/DiscussionCard'
 
 function DiscussionsPage() {
   const { data, loading, error } = useFetch(
-    '/comments?_expand=user&_expand=book&_expand=paragraph&_sort=createdAt&_order=desc',
+    '/comments?ordering=-created_at',
   )
   if (loading || error) return <PageStatus error={error} />
   const comments = data.filter(

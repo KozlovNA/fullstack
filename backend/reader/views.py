@@ -1,4 +1,4 @@
-from django.db.models import Count
+from django.db.models import Count, Prefetch
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 
 from .models import Badge, Book, Bookmark, Chapter, Comment, LibraryEntry, Paragraph, ReadingHistory, User
@@ -36,6 +36,7 @@ class BadgeDetail(RetrieveUpdateDestroyAPIView):
 class BookList(ListCreateAPIView):
     queryset = Book.objects.annotate(
         chapter_count=Count('chapters', distinct=True),
+        comment_count=Count('chapters__paragraphs__comments', distinct=True),
         readers=Count('library_entries', distinct=True),
     ).order_by('id')
     serializer_class = BookSerializer
@@ -50,7 +51,7 @@ class BookDetail(RetrieveUpdateDestroyAPIView):
 
 
 class ChapterList(ListCreateAPIView):
-    queryset = Chapter.objects.all()
+    queryset = Chapter.objects.select_related('book')
     serializer_class = ChapterSerializer
     filterset_fields = ['book']
     ordering_fields = ['number', 'id']
@@ -87,7 +88,9 @@ class CommentDetail(RetrieveUpdateDestroyAPIView):
 
 
 class LibraryEntryList(ListCreateAPIView):
-    queryset = LibraryEntry.objects.select_related('paragraph')
+    queryset = LibraryEntry.objects.select_related('paragraph__chapter__book').prefetch_related(
+        Prefetch('book', queryset=BookList.queryset),
+    )
     serializer_class = LibraryEntrySerializer
     filterset_fields = ['user', 'book', 'status']
     ordering_fields = ['updated_at', 'percent', 'id']

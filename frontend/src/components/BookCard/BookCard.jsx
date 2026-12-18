@@ -12,7 +12,7 @@ function BookCard({ book, catalog = false }) {
       <span className="muted">{book.author}</span>
       <span className="book-card__meta">
         <img src="/images/5691f.svg" alt="Рейтинг" /> {book.rating}{' '}
-        <span className="bubble" /> {book.comments.length}
+        <span className="bubble" /> {book.commentCount}
       </span>
       <span className="tags">
         {book.audioType && (
@@ -22,7 +22,7 @@ function BookCard({ book, catalog = false }) {
             {book.audioType === 'ai' ? 'AI-озвучка' : 'Аудиокнига'}
           </span>
         )}
-        {catalog && book.comments.length > 0 && (
+        {catalog && book.commentCount > 0 && (
           <span className="badge badge--accent">Обсуждают</span>
         )}
       </span>

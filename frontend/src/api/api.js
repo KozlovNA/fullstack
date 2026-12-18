@@ -1,48 +1,44 @@
+import { fromApi, toApi } from './records'
+
 const API_URL = import.meta.env.VITE_API_URL
 export const CURRENT_USER_ID = 1
 
 export async function request(path, options) {
-  const response = await fetch(API_URL + path, options)
+  const [resource, query] = path.split('?')
+  const url = API_URL + resource + '/' + (query ? '?' + query : '')
+  const response = await fetch(url, options)
 
   if (!response.ok) {
     throw new Error(`Ошибка ${response.status}`)
   }
 
-  return response.json()
+  if (response.status === 204) return null
+  const data = await response.json()
+  return Array.isArray(data) ? data.map(fromApi) : fromApi(data)
 }
 
 export function getChapter(id) {
-  return request(`/chapters/${id}?_expand=book`)
+  return request(`/chapters/${id}`)
 }
 
 export function getParagraphs(chapterId) {
-  return request(`/paragraphs?chapterId=${chapterId}&_sort=order`)
+  return request(`/paragraphs?chapter=${chapterId}&ordering=order`)
 }
 
 export function getComments() {
-  return request('/comments?_expand=user')
+  return request('/comments')
 }
 
 export function createComment(data) {
-  return request('/comments', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  })
+  return saveRecord('/comments', 'POST', data)
 }
 
 export function updateComment(id, changes) {
-  return request(`/comments/${id}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(changes),
-  })
+  return saveRecord(`/comments/${id}`, 'PATCH', changes)
 }
 
 export function deleteComment(id) {
-  return request(`/comments/${id}`, {
-    method: 'DELETE',
-  })
+  return removeRecord(`/comments/${id}`)
 }
 
 export function saveRecord(path, method, data, options = {}) {
@@ -50,7 +46,7 @@ export function saveRecord(path, method, data, options = {}) {
     ...options,
     method,
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
+    body: JSON.stringify(toApi(data)),
   })
 }
 
@@ -59,7 +55,7 @@ let readingSaveQueue = Promise.resolve()
 export function saveReadingProgress(data) {
   async function save() {
     const entries = await request(
-      `/library?userId=${data.userId}&bookId=${data.bookId}`,
+      `/library?user=${data.userId}&book=${data.bookId}`,
     )
     const entry = entries[0]
     if (
@@ -72,13 +68,14 @@ export function saveReadingProgress(data) {
       entry ? `/library/${entry.id}` : '/library',
       entry ? 'PATCH' : 'POST',
       {
-        ...data,
+        bookId: data.bookId,
+        userId: data.userId,
+        paragraphId: data.paragraphId,
         percent: Math.max(entry?.percent || 0, data.percent),
         status:
           data.percent === 100 || entry?.status === 'finished'
             ? 'finished'
             : 'reading',
-        updatedAt: new Date().toISOString(),
       },
       { keepalive: true },
     )

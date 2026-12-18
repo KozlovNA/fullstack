@@ -14,10 +14,14 @@ class BadgeSerializer(serializers.ModelSerializer):
 
 
 class UserSerializer(serializers.ModelSerializer):
+    badge_names = serializers.SlugRelatedField(
+        source='badges', slug_field='name', many=True, read_only=True,
+    )
+
     class Meta:
         model = User
         fields = [
-            'id', 'username', 'name', 'email', 'avatar', 'avatar_color', 'badges',
+            'id', 'username', 'name', 'email', 'avatar', 'avatar_color', 'badges', 'badge_names',
             'date_joined', 'hide_spoilers', 'recap', 'auto_scroll', 'voice', 'speed',
         ]
         read_only_fields = ['date_joined']
@@ -29,6 +33,7 @@ class UserSerializer(serializers.ModelSerializer):
 
 class BookSerializer(serializers.ModelSerializer):
     chapter_count = serializers.IntegerField(read_only=True, default=0)
+    comment_count = serializers.IntegerField(read_only=True, default=0)
     readers = serializers.IntegerField(read_only=True, default=0)
 
     class Meta:
@@ -36,14 +41,22 @@ class BookSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'title', 'author', 'description', 'topic', 'level', 'language',
             'year', 'pages', 'reading_hours', 'cover', 'cover_color', 'file',
-            'audio_file', 'audio_type', 'rating', 'rating_count', 'chapter_count', 'readers',
+            'audio_file', 'audio_type', 'rating', 'rating_count', 'chapter_count', 'readers', 'comment_count',
         ]
 
 
+class BookSummarySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Book
+        fields = ['id', 'title', 'author', 'cover_color', 'audio_type']
+
+
 class ChapterSerializer(serializers.ModelSerializer):
+    book_detail = BookSummarySerializer(source='book', read_only=True)
+
     class Meta:
         model = Chapter
-        fields = ['id', 'book', 'number', 'title', 'ai_recap']
+        fields = ['id', 'book', 'number', 'title', 'ai_recap', 'book_detail']
 
     def validate_book(self, book):
         if self.instance and self.instance.book_id != book.pk:
@@ -78,6 +91,9 @@ class ModelValidationSerializer(serializers.ModelSerializer):
 
 
 class CommentSerializer(ModelValidationSerializer):
+    user_color = serializers.CharField(source='user.avatar_color', read_only=True)
+    paragraph_detail = ParagraphSerializer(source='paragraph', read_only=True)
+    book_detail = BookSummarySerializer(source='paragraph.chapter.book', read_only=True)
     user_name = serializers.CharField(source='user', read_only=True)
     reply_to_name = serializers.CharField(source='reply_to.user', read_only=True, default=None)
     book = serializers.IntegerField(source='paragraph.chapter.book_id', read_only=True)
@@ -85,7 +101,7 @@ class CommentSerializer(ModelValidationSerializer):
     class Meta:
         model = Comment
         fields = [
-            'id', 'user', 'user_name', 'paragraph', 'book', 'parent', 'reply_to',
+            'id', 'user', 'user_name', 'user_color', 'paragraph_detail', 'book_detail', 'paragraph', 'book', 'parent', 'reply_to',
             'reply_to_name', 'text', 'is_spoiler', 'is_question', 'votes',
             'moderation', 'created_at', 'updated_at',
         ]
@@ -104,11 +120,18 @@ class CommentSerializer(ModelValidationSerializer):
 
 
 class LibraryEntrySerializer(ModelValidationSerializer):
+    book_detail = BookSerializer(source='book', read_only=True)
+    chapter_detail = serializers.SerializerMethodField()
+
+    def get_chapter_detail(self, entry):
+        chapter = entry.paragraph.chapter if entry.paragraph_id else entry.book.chapters.first()
+        return ChapterSerializer(chapter).data if chapter else None
+
     chapter = serializers.IntegerField(source='paragraph.chapter_id', read_only=True, default=None)
 
     class Meta:
         model = LibraryEntry
-        fields = ['id', 'user', 'book', 'paragraph', 'chapter', 'percent', 'status', 'updated_at']
+        fields = ['id', 'user', 'book', 'paragraph', 'chapter', 'book_detail', 'chapter_detail', 'percent', 'status', 'updated_at']
 
 
 class ReadingHistorySerializer(serializers.ModelSerializer):
@@ -118,9 +141,13 @@ class ReadingHistorySerializer(serializers.ModelSerializer):
 
 
 class BookmarkSerializer(serializers.ModelSerializer):
+    paragraph_detail = ParagraphSerializer(source='paragraph', read_only=True)
+    chapter_detail = ChapterSerializer(source='paragraph.chapter', read_only=True)
+    book_detail = BookSummarySerializer(source='paragraph.chapter.book', read_only=True)
     book = serializers.IntegerField(source='paragraph.chapter.book_id', read_only=True)
     chapter = serializers.IntegerField(source='paragraph.chapter_id', read_only=True)
 
     class Meta:
         model = Bookmark
-        fields = ['id', 'user', 'paragraph', 'book', 'chapter', 'created_at']
+        fields = ['id', 'user', 'paragraph', 'book', 'chapter', 'created_at',
+                  'paragraph_detail', 'chapter_detail', 'book_detail']

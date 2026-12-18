@@ -13,14 +13,14 @@ import './ProfilePage.css'
 function ProfilePage() {
   const { user, setUser } = useOutletContext()
   const libraryRequest = useFetch(
-    `/library?userId=${user.id}&_expand=book&_expand=chapter&_sort=updatedAt&_order=desc`,
+    `/library?user=${user.id}&ordering=-updated_at`,
   )
   const commentsRequest = useFetch(
-    `/comments?userId=${user.id}&_expand=book&_expand=paragraph&_sort=createdAt&_order=desc`,
+    `/comments?user=${user.id}&ordering=-created_at`,
   )
-  const historyRequest = useFetch(`/history?userId=${user.id}&_sort=date`)
+  const historyRequest = useFetch(`/history?user=${user.id}&ordering=date`)
   const bookmarksRequest = useFetch(
-    `/bookmarks?userId=${user.id}&_expand=book&_expand=paragraph&_expand=chapter`,
+    `/bookmarks?user=${user.id}`,
   )
   const [tab, setTab] = useState('reading')
   const [period, setPeriod] = useState(14)
@@ -251,8 +251,8 @@ function ProfilePage() {
                         <strong>{entry.book.title}</strong>
                       </Link>
                       <p className="muted">
-                        {entry.book.author} - Глава {entry.chapter.number} из{' '}
-                        {entry.book.chapterCount}
+                        {entry.book.author}
+                        {entry.chapter && ` - Глава ${entry.chapter.number} из ${entry.book.chapterCount}`}
                       </p>
                       <div className="progress-row">
                         <div className="progress-track">
@@ -264,9 +264,9 @@ function ProfilePage() {
                     <div className="library-row__actions">
                       <Link
                         className="button button--primary"
-                        to={`/read/${entry.chapterId}`}
+                        to={entry.chapter ? `/read/${entry.chapterId}` : `/books/${entry.bookId}`}
                       >
-                        Читать
+                        {entry.chapter ? 'Читать' : 'К книге'}
                       </Link>
                       <button
                         className="text-button muted"
